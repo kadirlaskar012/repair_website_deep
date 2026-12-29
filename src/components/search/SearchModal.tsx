@@ -18,6 +18,10 @@ interface SearchModalProps {
   onSelectProblem?: (problem: Problem) => void;
 }
 
+const RISKY_KEYWORD = /service cent|customer care|toll.?free|authori[sz]ed|official|সার্ভিস সেন্টার|কাস্টমার কেয়ার/i;
+const isSafeKeyword = (k: { keyword: string; keywordBn?: string }) =>
+  !RISKY_KEYWORD.test(k.keyword) && !RISKY_KEYWORD.test(k.keywordBn || '');
+
 export default function SearchModal({
   isOpen,
   onClose,
@@ -87,9 +91,9 @@ export default function SearchModal({
   // Search logic: Keywords
   const matchedKeywords = normalizedQuery
     ? keywords.filter((k) =>
-        k.keyword.toLowerCase().includes(normalizedQuery) ||
-        k.keywordBn.toLowerCase().includes(normalizedQuery)
-      )
+        (k.keyword.toLowerCase().includes(normalizedQuery) ||
+        k.keywordBn.toLowerCase().includes(normalizedQuery))
+      ).filter(isSafeKeyword)
     : [];
 
   const hasResults = matchedCategories.length > 0 || matchedProblems.length > 0 || matchedKeywords.length > 0;
@@ -175,7 +179,7 @@ export default function SearchModal({
                 {t.popularSearches}
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                {keywords.slice(0, 8).map((kw) => (
+                {keywords.filter(isSafeKeyword).slice(0, 8).map((kw) => (
                   <button
                     key={kw.id}
                     onClick={() => {

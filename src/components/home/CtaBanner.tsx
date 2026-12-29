@@ -3,6 +3,7 @@ import { Phone, MessageCircle, Calendar, Wrench } from 'lucide-react';
 import { Language } from '@/lib/types';
 import { getDictionary } from '@/lib/i18n';
 
+import { cleanVisibleText } from '@/lib/visible-copy';
 interface CtaBannerProps {
   lang: Language;
   onOpenBooking: () => void;
@@ -38,7 +39,7 @@ export default function CtaBanner({ lang, onOpenBooking, phone, whatsapp }: CtaB
           </h2>
 
           <p style={{ fontSize: '1.0625rem', color: '#D2E8E3', marginBottom: '32px', maxWidth: '640px', margin: '0 auto 32px auto', lineHeight: 1.6 }}>
-            {t.ctaBannerSubtitle}
+            {cleanVisibleText(t.ctaBannerSubtitle)}
           </p>
 
           {/* 3 Channels: Call, WhatsApp, Online Booking Form */}

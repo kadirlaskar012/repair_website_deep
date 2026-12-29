@@ -1,4 +1,5 @@
 'use client';
+import { cleanVisibleText } from '@/lib/visible-copy';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -114,7 +115,7 @@ export default function BlogListView({
                         <div style={{ marginBottom: '18px', borderRadius: '8px', overflow: 'hidden', maxHeight: '180px' }}>
                           <img
                             src={post.featuredImageUrl}
-                            alt={isBn ? post.titleBn : post.title}
+                            alt={cleanVisibleText(isBn ? post.titleBn : post.title)}
                             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                           />
                         </div>
@@ -128,7 +129,7 @@ export default function BlogListView({
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                           <User size={13} />
-                          <span>{post.author}</span>
+                          <span>{cleanVisibleText(post.author)}</span>
                         </div>
                       </div>
 
@@ -138,13 +139,13 @@ export default function BlogListView({
                           href={isBn ? `/bn/blog/${post.slug}` : `/blog/${post.slug}`}
                           style={{ color: 'inherit' }}
                         >
-                          {isBn ? post.titleBn : post.title}
+                          {cleanVisibleText(isBn ? post.titleBn : post.title)}
                         </Link>
                       </h2>
 
                       {/* Excerpt */}
                       <p style={{ fontSize: '0.9375rem', color: 'var(--color-text-muted)', lineHeight: 1.6, marginBottom: '20px' }}>
-                        {isBn ? post.excerptBn : post.excerpt}
+                        {cleanVisibleText(isBn ? post.excerptBn : post.excerpt)}
                       </p>
                     </div>
 

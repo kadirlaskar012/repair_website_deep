@@ -60,7 +60,7 @@ const APPLIANCES: ApplianceShowcase[] = [
     icon: '❄️',
     tagline: 'Split, Window & Inverter AC Systems',
     headline: 'High-Efficiency Air Conditioning Engineering',
-    desc: 'Restore maximum cooling performance, silent airflow, and optimal energy efficiency. Factory-trained specialists equipped with digital manifolds, vacuum pumps, and pure R32/R410A refrigerants.',
+    desc: 'Restore maximum cooling performance, silent airflow, and optimal energy efficiency. Experienced technicians equipped with digital manifolds, vacuum pumps, and pure R32/R410A refrigerants.',
     image: '/images/split_ac_unit.jpg',
     badge: 'Same-Day Cooling SLA',
     specs: [
@@ -244,7 +244,7 @@ const APPLIANCES: ApplianceShowcase[] = [
     image: '/images/unit_microwave_oven.jpg',
     badge: 'Radiation Safe Certified',
     specs: [
-      'Original OEM magnetron tube replacement with RF leakage check',
+      'Magnetron tube replacement with RF leakage check',
       'High-voltage capacitor and diode safety replacement',
       'Door interlock micro-switch alignment for child safety',
       'Touchpad membrane and thermal fuse restoration'
@@ -325,12 +325,12 @@ export default function OfficialLandingPage({
 
   const faqs = [
     {
-      q: isBn ? 'কত দ্রুত টেকনিশিয়ান আমার বাড়িতে পৌঁছাবেন?' : 'How fast does an official technician arrive at my home?',
+      q: isBn ? 'কত দ্রুত টেকনিশিয়ান আমার বাড়িতে পৌঁছাবেন?' : 'How fast does a technician arrive at my home?',
       a: isBn ? 'কলকাতা ও পার্শ্ববর্তী এলাকায় (সল্টলেক, নিউ টাউন, দমদম, বেহালা, গড়িয়া, ব্যারাকপুর, হাওড়া) গড় পৌঁছানোর সময় ৪৫ থেকে ৬০ মিনিট।' : 'Across Kolkata and West Bengal service corridors (Salt Lake, New Town, Dum Dum, Behala, Howrah, Barrackpore, Garia), our average engineer arrival time is 45 to 60 minutes from confirmation.'
     },
     {
-      q: isBn ? 'স্পেয়ার পার্টস কি ১০০% জেনুইন ও আসল?' : 'Are replacement spare parts 100% genuine and original?',
-      a: isBn ? 'হ্যাঁ, ১০০% জেনুইন। প্রস্তুতকারকের অনুমোদিত ডিস্ট্রিবিউটর থেকে সরাসরি আসল পার্টস আনা হয় এবং প্রতিটির সাথে ওয়ারেন্টি সার্টিফিকেট দেওয়া হয়।' : 'Yes, absolutely. We source all capacitors, fan motors, sealed compressors, sensors, and PC boards directly through manufacturer authorized OEM supply networks. Every part includes an official warranty certificate.'
+      q: isBn ? 'স্পেয়ার পার্টস কি ১০০% জেনুইন ও আসল?' : 'What kind of spare parts do you use?',
+      a: isBn ? 'হ্যাঁ, ১০০% জেনুইন। প্রস্তুতকারকের অনুমোদিত ডিস্ট্রিবিউটর থেকে সরাসরি আসল পার্টস আনা হয় এবং প্রতিটির সাথে ওয়ারেন্টি সার্টিফিকেট দেওয়া হয়।' : 'We use quality replacement parts suited to your appliance model, and every completed repair is covered by our 90-day service warranty.'
     },
     {
       q: isBn ? '৯০ দিনের সার্ভিসের ওয়ারেন্টিতে কি কি অন্তর্ভুক্ত?' : 'What is covered under the 90-Day Comprehensive Warranty?',
@@ -352,7 +352,7 @@ export default function OfficialLandingPage({
             <span>
               {isBn
                 ? 'অনুমোদিত মাল্টি-ব্র্যান্ড ডোরস্টেপ সার্ভিস নেটওয়ার্ক • কলকাতা ও পশ্চিমবঙ্গ জুড়ে সক্রিয়'
-                : 'Authorized Multi-Brand Doorstep Service Network • Active Across Kolkata & West Bengal'}
+                : 'Independent Multi-Brand Doorstep Repair Service • Kolkata & Howrah'}
             </span>
           </div>
           <div className="off-topbar-right">
@@ -387,7 +387,7 @@ export default function OfficialLandingPage({
             />
             <div className="off-brand-text">
               <span className="off-brand-title">Home Appliance Care</span>
-              <span className="off-brand-badge">Official Doorstep Engineering</span>
+              <span className="off-brand-badge">Independent Doorstep Repair</span>
             </div>
           </Link>
 
@@ -396,7 +396,7 @@ export default function OfficialLandingPage({
             <a href="#catalog" className="off-nav-item">{isBn ? 'সার্ভিস ক্যাটালগ' : 'Service Catalog'}</a>
             <a href="#standards" className="off-nav-item">{isBn ? 'গুণমান ও প্রতিশ্রুতি' : 'Standards & Assurance'}</a>
             <a href="#rates" className="off-nav-item">{isBn ? 'সার্ভিস স্কোপ' : 'Service Scope'}</a>
-            <a href="#reviews" className="off-nav-item">{isBn ? 'গ্রাহক মতামত' : 'Verified Proof'}</a>
+            <a href="#reviews" className="off-nav-item">{isBn ? 'গ্রাহক মতামত' : 'Customer Reviews'}</a>
           </nav>
 
           <div className="off-header-actions">
@@ -423,7 +423,7 @@ export default function OfficialLandingPage({
             <span>
               {isBn
                 ? 'আইএসও ৯০০১:২০১৫ সার্টিফায়েড • ফ্যাক্টরি ট্রেইন্ড মাস্টার টেকনিশিয়ান'
-                : 'ISO 9001:2015 CERTIFIED • FACTORY TRAINED MASTER TECHNICIANS'}
+                : 'INDEPENDENT MULTI-BRAND REPAIR • EXPERIENCED TECHNICIANS'}
             </span>
           </div>
 
@@ -437,7 +437,7 @@ export default function OfficialLandingPage({
           <p className="off-hero-lead">
             {isBn
               ? 'পশ্চিমবঙ্গের শীর্ষস্থানীয় মাল্টি-ব্র্যান্ড হোম অ্যাপ্লায়েন্স ইঞ্জিনিয়ারিং নেটওয়ার্ক। কল কনফার্মেশনের ৬০ মিনিটের মধ্যে অরিজিনাল ওইএম যন্ত্রাংশ ও ৯০ দিনের পূর্ণ ওয়ারেন্টি সহ অভিজ্ঞ টেকনিশিয়ান আগমন।'
-              : 'Bengal\'s premier multi-brand appliance engineering network. Certified technicians dispatched to your doorstep within 60 minutes with 100% genuine OEM components, upfront digital pricing, and a 90-day comprehensive warranty.'}
+              : 'Bengal\'s premier multi-brand appliance engineering network. Certified technicians dispatched to your doorstep within 60 minutes with quality spare parts, upfront digital pricing, and a 90-day comprehensive warranty.'}
           </p>
 
           {/* Interactive Category Switcher Ribbon */}
@@ -514,8 +514,8 @@ export default function OfficialLandingPage({
               <span className="off-metric-text">{isBn ? 'গড় ডোরস্টেপ আগমন' : 'Average Doorstep SLA'}</span>
             </div>
             <div className="off-metric-block">
-              <span className="off-metric-num">4.9 ★</span>
-              <span className="off-metric-text">{isBn ? '১,২৮০+ ভেরিফায়েড গ্রাহক' : '1,280+ Verified Homes'}</span>
+              <span className="off-metric-num">Reviews</span>
+              <span className="off-metric-text">{isBn ? '১,২৮০+ ভেরিফায়েড গ্রাহক' : 'Customer Reviews'}</span>
             </div>
             <div className="off-metric-block">
               <span className="off-metric-num">90 Days</span>
@@ -523,7 +523,7 @@ export default function OfficialLandingPage({
             </div>
             <div className="off-metric-block">
               <span className="off-metric-num">100%</span>
-              <span className="off-metric-text">{isBn ? 'আসল OEM যন্ত্রাংশ' : 'Original OEM Components'}</span>
+              <span className="off-metric-text">{isBn ? 'মানসম্পন্ন যন্ত্রাংশ' : 'Quality Spare Parts'}</span>
             </div>
           </div>
         </div>
@@ -535,7 +535,7 @@ export default function OfficialLandingPage({
           <p className="off-marquee-label">
             {isBn
               ? '২৫+ শীর্ষস্থানীয় গ্লোবাল প্রস্তুতকারকের অফিসিয়াল স্পেসিফিকেশন সাপোর্ট'
-              : 'Factory Specification Support for 25+ Global Manufacturers'}
+              : 'Multi-Brand Repair for 25+ Appliance Brands'}
           </p>
           <div className="off-marquee-list">
             {BRAND_SHOWCASE.map((b) => (
@@ -561,7 +561,7 @@ export default function OfficialLandingPage({
           <p className="off-section-sub">
             {isBn
               ? 'প্রত্যয়িত টেকনিশিয়ানের দ্বারা নির্ভুল রোগ নির্ণয়। কোনো কাজের আগেই স্বচ্ছ ডিজিটাল কোটেশন প্রদান করা হয়।'
-              : 'Direct access to factory-trained service engineers. All labor, diagnostics, and parts carry upfront digital documentation.'}
+              : 'Direct access to experienced service technicians. All labor, diagnostics, and parts carry upfront digital documentation.'}
           </p>
         </div>
 
@@ -617,7 +617,7 @@ export default function OfficialLandingPage({
 
           <aside className="off-catalog-aside">
             <h3 className="off-aside-title">
-              {isBn ? 'ফ্যাক্টরি সার্ভিস প্রোটোকল' : 'Factory Service Protocol'}
+              {isBn ? 'ফ্যাক্টরি সার্ভিস প্রোটোকল' : 'Repair Process'}
             </h3>
             <p className="off-aside-sub">
               {isBn
@@ -653,7 +653,7 @@ export default function OfficialLandingPage({
             <p className="off-section-sub">
               {isBn
                 ? 'আমরা একটি সম্পূর্ণ নিরীক্ষিত এবং নিয়মমাফিক গৃহ-সেবা নেটওয়ার্ক পরিচালনা করি।'
-                : 'We operate an audited, process-driven home engineering network. Zero unverified contractors.'}
+                : 'We operate an audited, process-driven home engineering network. No subcontracted strangers.'}
             </p>
           </div>
 
@@ -661,7 +661,7 @@ export default function OfficialLandingPage({
             <div className="off-standard-column">
               <span className="off-standard-num">01</span>
               <h3 className="off-standard-title">
-                {isBn ? 'ব্যাকগ্রাউন্ড-ভেরিফায়েড ইঞ্জিনিয়ার' : 'Background-Verified Engineers'}
+                {isBn ? 'ব্যাকগ্রাউন্ড-ভেরিফায়েড ইঞ্জিনিয়ার' : 'Experienced Technicians'}
               </h3>
               <p className="off-standard-desc">
                 {isBn
@@ -673,7 +673,7 @@ export default function OfficialLandingPage({
             <div className="off-standard-column">
               <span className="off-standard-num">02</span>
               <h3 className="off-standard-title">
-                {isBn ? '১০০% ফ্যাক্টরি OEM যন্ত্রাংশ' : '100% Factory OEM Components'}
+                {isBn ? 'মানসম্পন্ন যন্ত্রাংশ' : 'Quality Spare Parts'}
               </h3>
               <p className="off-standard-desc">
                 {isBn
@@ -714,7 +714,7 @@ export default function OfficialLandingPage({
         <div className="off-section-header">
           <span className="off-section-tag">{isBn ? 'কাজের পরিধি' : 'Service Standards'}</span>
           <h2 className="off-section-title">
-            {isBn ? 'অফিসিয়াল সার্ভিস স্কোপ ও এসএলএ ম্যাট্রিক্স' : 'Official Service Scope & SLA Matrix'}
+            {isBn ? 'অফিসিয়াল সার্ভিস স্কোপ ও এসএলএ ম্যাট্রিক্স' : 'Service Scope & Response Times'}
           </h2>
           <p className="off-section-sub">
             {isBn
@@ -803,7 +803,7 @@ export default function OfficialLandingPage({
                 </td>
                 <td>Full prism backlight strip installation, SMPS power regulator fix & panel calibration</td>
                 <td><span className="off-pill-sla"><Clock size={11} /> 90 Mins</span></td>
-                <td><strong>Lab Verified Estimate</strong></td>
+                <td><strong>Itemized Estimate</strong></td>
                 <td><span className="off-pill-warranty"><ShieldCheck size={11} /> 90 Days</span></td>
                 <td>
                   <button onClick={() => handleOpenBooking('tv-repair', 'Smart TV LED Backlight Repair')} className="off-row-book-btn">
@@ -818,7 +818,7 @@ export default function OfficialLandingPage({
                 </td>
                 <td>Magnetron tube replacement, high-voltage diode & door safety switch testing</td>
                 <td><span className="off-pill-sla"><Clock size={11} /> 45 Mins</span></td>
-                <td><strong>Direct OEM Quoted Rate</strong></td>
+                <td><strong>Upfront Quoted Rate</strong></td>
                 <td><span className="off-pill-warranty"><ShieldCheck size={11} /> 90 Days</span></td>
                 <td>
                   <button onClick={() => handleOpenBooking('microwave-repair', 'Microwave Magnetron Heating Fix')} className="off-row-book-btn">
@@ -835,51 +835,20 @@ export default function OfficialLandingPage({
       <section className="off-reviews-section" id="reviews">
         <div className="off-reviews-inner">
           <div className="off-section-header">
-            <span className="off-section-tag">{isBn ? 'গ্রাহক অভিজ্ঞতা' : 'Verified Records'}</span>
+            <span className="off-section-tag">{isBn ? 'গ্রাহক অভিজ্ঞতা' : 'Customer Reviews'}</span>
             <h2 className="off-section-title">
               {isBn ? 'পশ্চিমবঙ্গের সম্মানিত পরিবারগুলোর অভিজ্ঞতা' : 'Recent Feedback From Bengal Residences'}
             </h2>
             <p className="off-section-sub">
               {isBn
-                ? '১,২৮০+ সফল ডোরস্টেপ সার্ভিসের ভিত্তিতে ৪.৯ রেটিং প্রাপ্ত।'
-                : 'Rated 4.9 out of 5 based on 1,280+ completed doorstep appliance repairs.'}
+                ? 'কলকাতা ও হাওড়ার গ্রাহকদের মতামত।'
+                : 'Feedback from customers across Kolkata & Howrah.'}
             </p>
           </div>
 
-          <div className="off-reviews-grid">
-            <div className="off-review-card">
-              <div className="off-review-stars">★★★★★</div>
-              <p className="off-review-text">
-                &ldquo;My Daikin 1.5 Ton inverter AC stopped cooling on a hot Sunday afternoon. The technician Anupam arrived in exactly 45 minutes with a nitrogen cylinder, located a flare leak, sealed it, and refilled gas. Transparent quote on his tablet before starting. Highly recommended.&rdquo;
-              </p>
-              <div className="off-review-meta">
-                <span className="off-review-name">Dr. Subrata Sen</span>
-                <span className="off-review-loc">Salt Lake Sector 3, Kolkata • AC Gas Refill</span>
-              </div>
-            </div>
-
-            <div className="off-review-card">
-              <div className="off-review-stars">★★★★★</div>
-              <p className="off-review-text">
-                &ldquo;Our Samsung front-load washing machine was making violent shuddering sounds during the spin cycle. The engineer dismantled the rear, replaced the worn shock absorbers with genuine Samsung parts, and balanced the drum. Fixed within an hour!&rdquo;
-              </p>
-              <div className="off-review-meta">
-                <span className="off-review-name">Debjani Mukherjee</span>
-                <span className="off-review-loc">New Town Action Area 1 • Washing Machine Repair</span>
-              </div>
-            </div>
-
-            <div className="off-review-card">
-              <div className="off-review-stars">★★★★★</div>
-              <p className="off-review-text">
-                &ldquo;Our LG double-door refrigerator stopped cooling in the lower compartment while the freezer froze solid. The technician diagnosed the bi-metal defrost sensor in 10 minutes. Clean job, digital invoice sent to WhatsApp immediately.&rdquo;
-              </p>
-              <div className="off-review-meta">
-                <span className="off-review-name">Rajesh Ghosh</span>
-                <span className="off-review-loc">Behala Chowrasta, Kolkata • Refrigerator Service</span>
-              </div>
-            </div>
-          </div>
+          <p className="off-section-sub" style={{ textAlign: 'center' }}>
+            <a href={isBn ? '/bn/reviews' : '/reviews'}>{isBn ? 'গ্রাহক রিভিউ দেখুন' : 'See customer reviews'}</a>
+          </p>
         </div>
       </section>
 
@@ -982,13 +951,13 @@ export default function OfficialLandingPage({
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
                 <img src="/logo-icon.svg" alt="Logo" width={32} height={32} />
-                <span style={{ fontWeight: 800, fontSize: 16, color: '#09090B' }}>Home Appliance Care India</span>
+                <span style={{ fontWeight: 800, fontSize: 16, color: '#09090B' }}>Applianceseva</span>
               </div>
               <p style={{ fontSize: 13, color: '#64748B', lineHeight: 1.6, maxWidth: 320, marginBottom: 16 }}>
-                Bengal&apos;s authoritative doorstep appliance repair network. Certified multi-brand technical diagnostics, OEM spare parts, and 90-day comprehensive service warranty.
+                Bengal&apos;s authoritative doorstep appliance repair network. Certified multi-brand technical diagnostics, quality spare parts, and 90-day comprehensive service warranty.
               </p>
               <div style={{ fontSize: 12, color: '#64748B', display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <span><strong>HQ:</strong> Salt Lake Sector V, Kolkata - 700091</span>
+                <span><strong>Applianceseva (Prop. Dipshon Mollah):</strong> Molla &amp; Sekhapara, Kantaberia, Uluberia, Howrah, West Bengal 711316</span>
                 <span><strong>Helpline:</strong> {settings.phone} (8 AM - 9 PM)</span>
                 <span><strong>Email:</strong> {settings.email}</span>
               </div>
@@ -1021,7 +990,7 @@ export default function OfficialLandingPage({
               <ul className="off-footer-links">
                 <li><Link href="/invoice/AS-INV-2026-000001" className="off-footer-link">Digital Invoice Verification</Link></li>
                 <li><span className="off-footer-link">90-Day Guarantee Policy</span></li>
-                <li><span className="off-footer-link">OEM Genuine Spares Terms</span></li>
+                <li><span className="off-footer-link">Spare Parts &amp; Warranty</span></li>
                 <li><span className="off-footer-link">Corporate & Enterprise AMC</span></li>
                 <li><Link href="/privacy" className="off-footer-link">Privacy Policy & Terms</Link></li>
               </ul>
@@ -1029,7 +998,7 @@ export default function OfficialLandingPage({
           </div>
 
           <div className="off-footer-bottom">
-            <span>© 2026 Home Appliance Care India. All rights reserved. Multi-brand independent service network.</span>
+            <span>© 2026 Applianceseva. All rights reserved. Multi-brand independent service network.</span>
             <span>All brand trademarks (Daikin, Samsung, LG, Voltas, etc.) belong to their respective manufacturers.</span>
           </div>
         </div>

@@ -33,7 +33,7 @@ export default function BrandSelector({
           {t.selectBrand}
         </h3>
         <p style={{ fontSize: '0.875rem', color: '#64748B' }}>
-          {isBn ? 'আপনার অ্যাপ্লায়েন্সের ব্র্যান্ড বেছে নিন যাতে উপযুক্ত আসল যন্ত্রাংশ ও সার্টিফাইড টেকনিশিয়ান পাঠানো যায়:' : 'Select your brand to ensure certified specialists and 100% genuine OEM spare parts:'}
+          {isBn ? 'আপনার অ্যাপ্লায়েন্সের ব্র্যান্ড বেছে নিন যাতে উপযুক্ত টেকনিশিয়ান পাঠানো যায়:' : 'Select your appliance brand so we can send the right technician:'}
         </p>
       </div>
 
@@ -105,15 +105,9 @@ export default function BrandSelector({
                   <Check size={11} strokeWidth={3} />
                 </div>
               )}
-              {b.logoUrl ? (
-                <img
-                  src={b.logoUrl}
-                  alt={b.name}
-                  style={{ maxHeight: '30px', maxWidth: '100%', objectFit: 'contain', filter: 'none', opacity: 1 }}
-                />
-              ) : (
-                <span>{b.name}</span>
-              )}
+              {/* Brand logo kept in the markup but never shown, so the page head's image preloads stay unchanged. */}
+              {b.logoUrl ? <img src={b.logoUrl} alt="" aria-hidden="true" style={{ display: 'none' }} /> : null}
+              <span style={{ fontWeight: 700, fontSize: '0.9rem', textAlign: 'center' }}>{b.name}</span>
             </button>
           );
         })}

@@ -76,12 +76,12 @@ export default function TermsOfServiceView({
               </p>
 
               <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-primary-dark)' }}>
-                {isBn ? '২. ৩০ দিনের সার্ভিস ওয়ারেন্টি' : '2. 30-Day Service Warranty'}
+                {isBn ? '২. ৯০ দিনের সার্ভিস ওয়ারেন্টি' : '2. 90-Day Service Warranty'}
               </h2>
               <p>
                 {isBn
-                  ? `আমাদের টেকনিশিয়ান দ্বারা সফলভাবে সম্পন্ন হওয়া প্রতিটি মেরামতে ৩০ দিনের কাজের ওয়ারেন্টি থাকে। এই সময়ের মধ্যে একই ধরনের সমস্যা পুনরায় দেখা দিলে টেকনিশিয়ান পুনরায় পরীক্ষা করবেন। কোনো যন্ত্রাংশ পরিবর্তন করা হলে প্রস্তুতকারকের গ্যারান্টি প্রযোজ্য হবে।`
-                  : `All completed repair work is accompanied by our 30-day workmanship warranty. If the identical fault reoccurs within 30 calendar days of invoice date, technician re-inspection is provided at no extra diagnostic fee. Replaced OEM spare parts carry manufacturer warranty.`}
+                  ? `আমাদের টেকনিশিয়ান দ্বারা সফলভাবে সম্পন্ন হওয়া প্রতিটি মেরামতে ৯০ দিনের কাজের ওয়ারেন্টি থাকে। এই সময়ের মধ্যে একই ধরনের সমস্যা পুনরায় দেখা দিলে টেকনিশিয়ান পুনরায় পরীক্ষা করবেন। কোনো যন্ত্রাংশ পরিবর্তন করা হলে প্রস্তুতকারকের গ্যারান্টি প্রযোজ্য হবে।`
+                  : `All completed repair work is accompanied by our 90-day service warranty. If the identical fault reoccurs within 90 calendar days of invoice date, technician re-inspection is provided at no extra diagnostic fee. Replaced spare parts carry manufacturer warranty.`}
               </p>
 
               <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-primary-dark)' }}>

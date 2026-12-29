@@ -59,7 +59,7 @@ export default function MostBookedServices({
       categorySlug: 'washing-machine-repair',
       categoryId: 'washing-machine-repair',
       image: homepageImages.service_washing || '/images/service_washing_machine.jpg',
-      badge: isBn ? 'সার্টিফাইড পার্টস' : 'Genuine Spares',
+      badge: isBn ? 'মানসম্পন্ন পার্টস' : 'Quality Spares',
       badgeColor: '#6366F1',
       rating: '4.9',
       reviews: '1.5k',
@@ -215,26 +215,6 @@ export default function MostBookedServices({
                   {item.badge}
                 </span>
 
-                {/* Rating Badge */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    bottom: '8px',
-                    right: '8px',
-                    background: 'rgba(0, 0, 0, 0.75)',
-                    color: '#FFFFFF',
-                    fontSize: '0.6875rem',
-                    fontWeight: 700,
-                    padding: '2px 6px',
-                    borderRadius: '4px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '3px'
-                  }}
-                >
-                  <Star size={11} fill="#F59E0B" color="#F59E0B" />
-                  <span>{item.rating}</span>
-                </div>
               </div>
 
               {/* Text Info */}

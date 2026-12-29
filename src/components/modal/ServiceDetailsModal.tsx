@@ -7,6 +7,7 @@ import { Problem, Category, Language } from '@/lib/types';
 import { getDictionary } from '@/lib/i18n';
 import { lockScroll, unlockScroll } from '@/lib/scrollLock';
 
+import { cleanVisibleText } from '@/lib/visible-copy';
 interface ServiceDetailsModalProps {
   problem: Problem | null;
   category?: Category;
@@ -162,7 +163,7 @@ export default function ServiceDetailsModal({
               {isBn ? problem.commonCausesBn : problem.commonCauses}
             </div>
             <div style={{ fontSize: '0.875rem', color: 'var(--color-text-main)', lineHeight: 1.5 }}>
-              {isBn ? problem.solutionNoteBn : problem.solutionNote}
+              {cleanVisibleText(isBn ? problem.solutionNoteBn : problem.solutionNote)}
             </div>
           </div>
 

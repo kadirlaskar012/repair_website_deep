@@ -46,15 +46,15 @@ export default function LocationsIndexView({
         <div style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 40px' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(30, 58, 138, 0.08)', color: 'var(--color-primary)', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8125rem', fontWeight: 700, marginBottom: '12px' }}>
             <MapPin size={14} />
-            <span>{isBn ? 'গ্রেটার কলকাতা জুড়ে ৩০টি ডোরস্টেপ সার্ভিস হাব' : '30 Doorstep Hubs Across Greater Kolkata'}</span>
+            <span>{isBn ? 'গ্রেটার কলকাতা জুড়ে ডোরস্টেপ পরিষেবা এলাকা' : 'Doorstep Service Areas Across Greater Kolkata'}</span>
           </div>
           <h1 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', fontWeight: 900, color: 'var(--color-text-main)', marginBottom: '12px', letterSpacing: '-0.02em' }}>
-            {isBn ? 'আমাদের সার্ভিস এরিয়া ও ডোরস্টেপ কভারেজ হাবসমূহ' : 'Our Service Areas & Doorstep Coverage Hubs'}
+            {isBn ? 'আমাদের সার্ভিস এরিয়া ও ডোরস্টেপ কভারেজ' : 'Our Service Areas & Doorstep Coverage'}
           </h1>
           <p style={{ fontSize: '1rem', color: 'var(--color-text-muted)', lineHeight: 1.6 }}>
             {isBn
-              ? 'Appliance Seva কলকাতা, সল্টলেক, নিউ টাউন, হাওড়া, হুগলি, উত্তর ও দক্ষিণ ২৪ পরগনা জুড়ে ৩০টি ডেডিকেটেড হাবের মাধ্যমে মাত্র ৪৫-৬০ মিনিটে ডোরস্টেপ টেকনিশিয়ান সার্ভিস প্রদান করে।'
-              : 'Appliance Seva provides decentralized 45-60 minute technician dispatch across 30 dedicated hubs covering Kolkata, Salt Lake, New Town, Howrah, Hooghly, North & South 24 Parganas.'}
+              ? 'Appliance Seva কলকাতা, সল্টলেক, নিউ টাউন, হাওড়া, হুগলি, উত্তর ও দক্ষিণ ২৪ পরগনা জুড়ে বিভিন্ন পরিষেবা এলাকায় মাত্র ৪৫-৬০ মিনিটে ডোরস্টেপ টেকনিশিয়ান সার্ভিস প্রদান করে।'
+              : 'Appliance Seva provides decentralized 45-60 minute technician dispatch across service areas covering Kolkata, Salt Lake, New Town, Howrah, Hooghly, North & South 24 Parganas.'}
           </p>
         </div>
 
@@ -112,9 +112,6 @@ export default function LocationsIndexView({
                     )}
                   </div>
 
-                  <p style={{ fontSize: '0.8125rem', color: 'var(--color-text-muted)', marginBottom: '12px', lineHeight: 1.4 }}>
-                    {locAddress}
-                  </p>
 
                   {localities.length > 0 && (
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '16px' }}>
@@ -161,7 +158,7 @@ export default function LocationsIndexView({
                       textDecoration: 'none'
                     }}
                   >
-                    <span>{isBn ? 'হাব বিবরণ' : 'View Hub'}</span>
+                    <span>{isBn ? 'এলাকার বিবরণ' : 'View Area'}</span>
                     <ArrowRight size={14} />
                   </Link>
                 </div>

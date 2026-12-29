@@ -9,6 +9,7 @@ import SearchModal from '@/components/search/SearchModal';
 import ServiceDetailsModal from '@/components/modal/ServiceDetailsModal';
 import BookingModal from '@/components/modal/BookingModal';
 import BrandSelector from '@/components/service/BrandSelector';
+import { cleanVisibleText } from '@/lib/visible-copy';
 import ProblemsList from '@/components/service/ProblemsList';
 import FAQAccordion from '@/components/service/FAQAccordion';
 import {
@@ -109,7 +110,7 @@ export default function CategoryPageView({
   };
 
   const currentSubTypes = subTypes[category.slug] || {
-    en: ['Doorstep Inspection', 'Genuine Spares', 'Emergency Fix', 'Multi-point Test'],
+    en: ['Doorstep Inspection', 'Quality Spares', 'Emergency Fix', 'Multi-point Test'],
     bn: ['ডোরস্টেপ পরিদর্শন', 'আসল পার্টস', 'জরুরি মেরামত', 'মাল্টি-পয়েন্ট টেস্ট']
   };
 
@@ -176,12 +177,6 @@ export default function CategoryPageView({
             >
               {/* Left Column: Headline, Description & CTAs */}
               <div className="rd-svc-hero-copy">
-                {/* Visual rating badge (decorative; label rendered via CSS so body text is unchanged) */}
-                <span
-                  className="rd-rating-badge"
-                  aria-hidden="true"
-                  data-label={isBn ? '★ 4.9/5 রেটিং (১,২৮০+ রিভিউ)' : '★ 4.9/5 Rating (1,280+ Reviews)'}
-                />
                 <div
                   className="rd-cert-pill"
                   style={{
@@ -224,7 +219,7 @@ export default function CategoryPageView({
                     marginBottom: '20px'
                   }}
                 >
-                  {isBn ? category.fullDescBn : category.fullDesc}
+                  {cleanVisibleText(isBn ? category.fullDescBn : category.fullDesc)}
                 </p>
 
                 {/* Sub-types Pills Strip */}
@@ -343,10 +338,10 @@ export default function CategoryPageView({
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <ShieldCheck size={18} style={{ color: 'var(--color-accent)' }} />
-                    <span>{isBn ? 'ভেরিফায়েড বিশেষজ্ঞ' : 'Verified Technician'}</span>
+                    <span>{isBn ? 'অভিজ্ঞ টেকনিশিয়ান' : 'Experienced Technician'}</span>
                   </div>
                   <span style={{ color: 'var(--color-accent)', fontWeight: 800 }}>
-                    {isBn ? '৩০ দিনের পূর্ণ গ্যারান্টি' : '30-Day Guarantee'}
+                    {isBn ? '৯০ দিনের সার্ভিস ওয়ারেন্টি' : '90-Day Service Warranty'}
                   </span>
                 </div>
               </div>
@@ -384,7 +379,7 @@ export default function CategoryPageView({
                 </div>
                 <div>
                   <div style={{ fontWeight: 800, fontSize: '0.875rem', color: 'var(--color-text-main)' }}>
-                    {isBn ? '৩০ দিনের ওয়ারেন্টি' : '30-Day Guarantee'}
+                    {isBn ? '৯০ দিনের ওয়ারেন্টি' : '90-Day Warranty'}
                   </div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
                     {isBn ? 'সম্পূর্ণ নির্ভরযোগ্য সার্ভিস' : 'On all completed repairs'}
@@ -398,10 +393,10 @@ export default function CategoryPageView({
                 </div>
                 <div>
                   <div style={{ fontWeight: 800, fontSize: '0.875rem', color: 'var(--color-text-main)' }}>
-                    {isBn ? '১০০% আসল পার্টস' : '100% Genuine Spares'}
+                    {isBn ? 'মানসম্পন্ন পার্টস' : 'Quality Spare Parts'}
                   </div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
-                    {isBn ? 'ব্র্যান্ডেড ওইএম যন্ত্রাংশ' : 'Direct OEM certified'}
+                    {isBn ? 'কাজের আগে স্পষ্ট কোটেশন' : 'Upfront quote before work'}
                   </div>
                 </div>
               </div>
@@ -512,7 +507,7 @@ export default function CategoryPageView({
                     {isBn ? 'অন-স্পট ফিক্স' : 'Fix & Warranty'}
                   </h4>
                   <p style={{ fontSize: '0.78125rem', color: 'var(--color-text-muted)', lineHeight: 1.45 }}>
-                    {isBn ? 'আসল পার্টসে তাৎক্ষণিক কাজ এবং ৩০ দিনের সার্ভিস ওয়ারেন্টি।' : 'Instant fix backed by our 30-day service warranty.'}
+                    {isBn ? 'মানসম্পন্ন পার্টসে মেরামত এবং ৯০ দিনের সার্ভিস ওয়ারেন্টি।' : 'Repair backed by our 90-day service warranty.'}
                   </p>
                 </div>
               </div>
@@ -569,11 +564,11 @@ export default function CategoryPageView({
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <CheckCircle2 size={16} style={{ color: 'var(--color-primary)' }} />
-                  <span>{isBn ? 'শুধুমাত্র আসল জেনুইন পার্টস' : '100% genuine OEM-grade spare parts'}</span>
+                  <span>{isBn ? 'মানসম্পন্ন যন্ত্রাংশ' : 'Quality spare parts'}</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <CheckCircle2 size={16} style={{ color: 'var(--color-primary)' }} />
-                  <span>{isBn ? '৩০ দিনের পূর্ণ সার্ভিস ওয়ারেন্টি' : '30-Day complete service warranty'}</span>
+                  <span>{isBn ? '৯০ দিনের সার্ভিস ওয়ারেন্টি' : '90-day service warranty'}</span>
                 </div>
               </div>
             </div>

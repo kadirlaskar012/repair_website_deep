@@ -2,6 +2,7 @@ import React from 'react';
 import { ShieldCheck, BadgePercent, ClockCheck, Wrench } from 'lucide-react';
 import { TrustItem, Language } from '@/lib/types';
 import { getDictionary } from '@/lib/i18n';
+import { cleanVisibleText } from '@/lib/visible-copy';
 
 interface TrustSectionProps {
   items: TrustItem[];
@@ -74,11 +75,11 @@ export default function TrustSection({ items, lang }: TrustSectionProps) {
               </div>
 
               <h3 style={{ fontSize: '1.25rem', marginBottom: '12px', color: 'var(--color-text-main)' }}>
-                {isBn ? item.titleBn : item.title}
+                {cleanVisibleText(isBn ? item.titleBn : item.title).replace('Verified Technicians', 'Experienced Technicians').replace('প্রত্যয়িত টেকনিশিয়ান', 'অভিজ্ঞ টেকনিশিয়ান')}
               </h3>
 
               <p style={{ fontSize: '0.9375rem', color: 'var(--color-text-muted)', lineHeight: 1.6 }}>
-                {isBn ? item.subtitleBn : item.subtitle}
+                {cleanVisibleText(isBn ? item.subtitleBn : item.subtitle).replace('Background-verified, certified repair specialists', 'Experienced repair technicians')}
               </p>
             </div>
           ))}

@@ -16,6 +16,7 @@ import {
   Language
 } from '@/lib/types';
 import { BrandSeoDetail } from '@/lib/brand-seo-data';
+import { cleanVisibleText, cleanBrandHeadline } from '@/lib/visible-copy';
 import { getDictionary } from '@/lib/i18n';
 import {
   ShieldCheck,
@@ -84,7 +85,6 @@ export default function BrandPageView({
     setActiveFaqIndex(activeFaqIndex === index ? null : index);
   };
 
-  const logoSrc = brand.logoUrl || `/images/brands/${brand.id}.svg`;
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--color-bg)' }}>
@@ -144,19 +144,10 @@ export default function BrandPageView({
                   boxShadow: '0 2px 8px rgba(0,0,0,0.04)'
                 }}
               >
-                <img
-                  src={logoSrc}
-                  alt={`${brand.name} logo`}
-                  style={{ maxHeight: '32px', maxWidth: '110px', width: 'auto', objectFit: 'contain' }}
-                  onError={(e) => {
-                    const target = e.currentTarget;
-                    target.style.display = 'none';
-                    if (target.nextElementSibling) {
-                      (target.nextElementSibling as HTMLElement).style.display = 'inline';
-                    }
-                  }}
-                />
-                <span style={{ display: 'none', fontWeight: 800, color: 'var(--color-primary-dark)' }}>{brand.name}</span>
+            {/* Brand logo kept in the markup but never shown, so the page head's image preload stays unchanged. */}
+            <img src={brand.logoUrl || `/images/brands/${brand.id}.svg`} alt="" aria-hidden="true" style={{ display: 'none' }} />
+            <span style={{ display: 'none', fontWeight: 800, color: 'var(--color-primary-dark)' }}>{brand.name}</span>
+            <span style={{ fontWeight: 800, fontSize: '1.05rem', letterSpacing: '0.02em', color: 'var(--color-primary-dark)' }}>{brand.name}</span>
               </div>
               <div
                 style={{
@@ -172,7 +163,7 @@ export default function BrandPageView({
                 }}
               >
                 <Sparkles size={14} style={{ color: 'var(--color-primary)' }} />
-                <span>{isBn ? 'সার্টিফাইড মাল্টি-ব্র্যান্ড ডোরস্টেপ সাপোর্ট' : 'Doorstep Multi-Brand Service & Repair Partner'}</span>
+                <span>{isBn ? 'স্বাধীন মাল্টি-ব্র্যান্ড ডোরস্টেপ মেরামত পরিষেবা' : 'Independent Multi-Brand Doorstep Repair Service'}</span>
               </div>
             </div>
 
@@ -187,7 +178,7 @@ export default function BrandPageView({
                 letterSpacing: '-0.02em'
               }}
             >
-              {isBn ? brandDetail.headlineBn : brandDetail.headlineEn}
+              {cleanBrandHeadline(isBn ? brandDetail.headlineBn : brandDetail.headlineEn)}
             </h1>
 
             {/* Subheadline description */}
@@ -200,8 +191,40 @@ export default function BrandPageView({
                 margin: '0 auto 26px'
               }}
             >
-              {isBn ? brandDetail.subheadlineBn : brandDetail.subheadlineEn}
+              {cleanVisibleText(isBn ? brandDetail.subheadlineBn : brandDetail.subheadlineEn)}
             </p>
+
+            {/* Independent service disclaimer (visible, near top) */}
+            <div
+              className="rd-brand-disclaimer"
+              role="note"
+              style={{
+                maxWidth: '780px',
+                margin: '0 auto 26px',
+                padding: '12px 16px',
+                borderRadius: '10px',
+                border: '1px solid #fcd34d',
+                backgroundColor: '#fffbeb',
+                color: '#78350f',
+                fontSize: '0.88rem',
+                lineHeight: 1.55,
+                textAlign: 'left'
+              }}
+            >
+              {isBn ? (
+                <>
+                  <strong>Applianceseva একটি স্বাধীন মাল্টি-ব্র্যান্ড মেরামত পরিষেবা।</strong> আমরা {brand.name} বা অন্য কোনো
+                  নির্মাতা সংস্থার অনুমোদিত (authorised) সার্ভিস সেন্টার নই এবং তাদের সঙ্গে আমাদের কোনো সম্পর্ক নেই। ব্র্যান্ডের নাম
+                  শুধুমাত্র আমরা যে অ্যাপ্লায়েন্স মেরামত করি তা বোঝাতে ব্যবহার করা হয়েছে।
+                </>
+              ) : (
+                <>
+                  <strong>Applianceseva is an independent multi-brand repair service.</strong> We are not an authorised service
+                  centre of, or affiliated with, {brand.name} or any manufacturer. Brand names are used only to describe the
+                  appliances we repair.
+                </>
+              )}
+            </div>
 
             {/* CTA BUTTONS - Large, Prominent, Easy Click on Mobile */}
             <div
@@ -329,7 +352,7 @@ export default function BrandPageView({
                 <ShieldCheck size={20} style={{ color: '#0284c7', flexShrink: 0 }} />
                 <div style={{ textAlign: 'left' }}>
                   <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--color-text)' }}>
-                    {isBn ? '৩০ দিনের ওয়ারেন্টি' : '30-Day Warranty'}
+                    {isBn ? '৯০ দিনের ওয়ারেন্টি' : '90-Day Warranty'}
                   </div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--color-text-light)' }}>
                     {isBn ? 'প্রতিটি সম্পন্ন মেরামতে' : 'On All Completed Repairs'}
@@ -341,10 +364,10 @@ export default function BrandPageView({
                 <Wrench size={20} style={{ color: '#d97706', flexShrink: 0 }} />
                 <div style={{ textAlign: 'left' }}>
                   <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--color-text)' }}>
-                    {isBn ? 'আসল OEM যন্ত্রাংশ' : 'Genuine OEM Parts'}
+                    {isBn ? 'মানসম্পন্ন যন্ত্রাংশ' : 'Quality Spare Parts'}
                   </div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--color-text-light)' }}>
-                    {isBn ? '১০০% আসল ও টেস্টেড' : 'Multi-Brand Compatibility'}
+                    {isBn ? 'মাল্টি-ব্র্যান্ড সামঞ্জস্যপূর্ণ' : 'Multi-Brand Compatibility'}
                   </div>
                 </div>
               </div>
@@ -372,7 +395,7 @@ export default function BrandPageView({
               <span>{isBn ? `${brand.name} মেরামত ও ডায়াগনোসিস স্পেশালিটি` : `${brand.name} Engineering & Diagnostic Expertise`}</span>
             </h2>
             <p style={{ fontSize: '1rem', color: 'var(--color-text-muted)', lineHeight: 1.7, marginBottom: '20px' }}>
-              {isBn ? brandDetail.coverageDescBn : brandDetail.coverageDescEn}
+              {cleanVisibleText(isBn ? brandDetail.coverageDescBn : brandDetail.coverageDescEn)}
             </p>
 
             <div
@@ -393,7 +416,7 @@ export default function BrandPageView({
                 <strong>{isBn ? 'জরুরি কলিং সাপোর্ট:' : 'Emergency Assistance:'}</strong>{' '}
                 {isBn
                   ? `আপনার ${brand.name} অ্যাপ্লায়েন্স সম্পূর্ণ বন্ধ হলে সরাসরি আমাদের হেল্পলাইনে কল করুন `
-                  : `If your ${brand.name} unit has stopped cooling, dripping water or displaying error codes, call our 24x7 desk: `}
+                  : `If your ${brand.name} unit has stopped cooling, dripping water or displaying error codes, call us (8 AM–9 PM, all 7 days): `}
                 <a href={phoneHref} style={{ color: '#dc2626', fontWeight: 700, textDecoration: 'none' }}>
                   {settings.phone}
                 </a>
@@ -430,7 +453,7 @@ export default function BrandPageView({
               <p style={{ fontSize: '0.95rem', color: 'var(--color-text-muted)', margin: 0 }}>
                 {isBn
                   ? 'আমাদের অভিজ্ঞ টেকনিশিয়ানরা যেসকল সমস্যার দ্রুত অন-সাইট সমাধান করেন:'
-                  : 'Diagnosed and restored on-site using calibrated multimeters, manifold gauges and genuine components:'}
+                  : 'Diagnosed and restored on-site using calibrated multimeters, manifold gauges and quality components:'}
               </p>
             </div>
 
@@ -467,7 +490,7 @@ export default function BrandPageView({
                         {err.code}
                       </span>
                       <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--color-text)', margin: 0 }}>
-                        {isBn ? err.issueBn : err.issueEn}
+                        {cleanVisibleText(isBn ? err.issueBn : err.issueEn)}
                       </h3>
                     </div>
 
@@ -495,8 +518,8 @@ export default function BrandPageView({
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.92rem', color: 'var(--color-text-muted)', lineHeight: 1.6 }}>
                     <Wrench size={16} style={{ color: 'var(--color-primary)', marginTop: '4px', flexShrink: 0 }} />
                     <div>
-                      <strong style={{ color: 'var(--color-text)' }}>{isBn ? 'টেকনিশিয়ান সমাধান: ' : 'Certified Resolution: '}</strong>
-                      {isBn ? err.solutionBn : err.solutionEn}
+                      <strong style={{ color: 'var(--color-text)' }}>{isBn ? 'টেকনিশিয়ান সমাধান: ' : 'Technician Solution: '}</strong>
+                      {cleanVisibleText(isBn ? err.solutionBn : err.solutionEn)}
                     </div>
                   </div>
                 </div>
@@ -589,7 +612,7 @@ export default function BrandPageView({
               <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', margin: 0 }}>
                 {isBn
                   ? 'কোনো লুকানো চার্জ নেই। সম্পূর্ণ স্বচ্ছ ডায়াগনোসিস এবং লিখিত ওয়ারেন্টি।'
-                  : 'Zero hidden surprises. 100% upfront pricing with written 30-day warranty.'}
+                  : 'Upfront quote before any work, with written 90-day service warranty.'}
               </p>
             </div>
 
@@ -668,7 +691,7 @@ export default function BrandPageView({
                 <p style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)', lineHeight: 1.5, margin: 0 }}>
                   {isBn
                     ? 'টেকনিশিয়ান বাড়িতে এসে নিখুঁত পরীক্ষা করবেন এবং মেরামতের আগে সঠিক খরচের হিসাব প্রদান করবেন।'
-                    : 'Certified engineer visits your home, inspects gas/PCB/load, and provides fixed quote before any work.'}
+                    : 'Our technician visits your home, inspects gas/PCB/load, and provides a quote before any work.'}
                 </p>
               </div>
 
@@ -703,8 +726,8 @@ export default function BrandPageView({
                 </h3>
                 <p style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)', lineHeight: 1.5, margin: 0 }}>
                   {isBn
-                    ? 'আপনার অনুমোদনে জেনুইন যন্ত্রাংশ দিয়ে মেরামত সম্পন্ন হবে এবং ৩০ দিনের লিখিত ওয়ারেন্টি মিলবে।'
-                    : 'Job completed on-site with genuine spare parts and covered by our official 30-day service guarantee.'}
+                    ? 'আপনার অনুমোদনে মানসম্পন্ন যন্ত্রাংশ দিয়ে মেরামত সম্পন্ন হবে এবং ৯০ দিনের লিখিত সার্ভিস ওয়ারেন্টি মিলবে।'
+                    : 'Job completed on-site with quality spare parts and covered by our 90-day service warranty.'}
                 </p>
               </div>
             </div>
@@ -712,36 +735,54 @@ export default function BrandPageView({
         </div>
       </section>
 
-      {/* POPULAR SEARCH QUERIES / SERVICE CLUSTER (SEO Keywords) */}
+      {/* BOOKING HELP (replaces visible keyword buttons) */}
       <section style={{ padding: '36px 0', borderBottom: '1px solid var(--color-border)' }}>
         <div className="container">
-          <div style={{ maxWidth: '860px', margin: '0 auto' }}>
+          <div style={{ maxWidth: '860px', margin: '0 auto', textAlign: 'center' }}>
             <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--color-text)', marginBottom: '14px', textAlign: 'center' }}>
-              {isBn ? `${brand.name} কাস্টমার পরিষেবা সম্পর্কিত অনুসন্ধান` : `Popular ${brand.name} Customer Support Searches`}
+              {isBn ? `${brand.name} অ্যাপ্লায়েন্স মেরামতের জন্য Applianceseva-তে যোগাযোগ করুন` : `Contact Applianceseva for ${brand.name} Appliance Repair`}
             </h2>
-
-            <div className="rd-kw-cloud" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center' }}>
-              {brandDetail.searchedKeywords.map((kw, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => handleOpenBooking(`${brand.name}: ${kw}`)}
-                  style={{
-                    backgroundColor: 'var(--color-bg-card)',
-                    border: '1px solid var(--color-border)',
-                    borderRadius: '20px',
-                    padding: '6px 14px',
-                    fontSize: '0.8rem',
-                    color: 'var(--color-text-muted)',
-                    cursor: 'pointer',
-                    transition: 'all 0.2s ease'
-                  }}
-                  className="hover-card"
-                  title={`Book service for ${kw}`}
-                >
-                  {kw}
-                </button>
-              ))}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' }}>
+              <a
+                href={phoneHref}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  backgroundColor: '#dc2626',
+                  color: '#ffffff',
+                  borderRadius: '10px',
+                  padding: '12px 22px',
+                  fontSize: '0.95rem',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                  minHeight: '44px'
+                }}
+              >
+                <Phone size={18} />
+                <span>{isBn ? 'Applianceseva-তে কল করুন' : 'Call Applianceseva'}</span>
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  backgroundColor: '#25D366',
+                  color: '#ffffff',
+                  borderRadius: '10px',
+                  padding: '12px 22px',
+                  fontSize: '0.95rem',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                  minHeight: '44px'
+                }}
+              >
+                <MessageCircle size={18} />
+                <span>{isBn ? 'হোয়াটসঅ্যাপ করুন' : 'WhatsApp Us'}</span>
+              </a>
             </div>
           </div>
         </div>
@@ -806,7 +847,7 @@ export default function BrandPageView({
                         gap: '12px'
                       }}
                     >
-                      <span>{isBn ? faq.qBn : faq.qEn}</span>
+                      <span>{cleanVisibleText(isBn ? faq.qBn : faq.qEn)}</span>
                       <ChevronDown
                         size={18}
                         style={{
@@ -828,7 +869,7 @@ export default function BrandPageView({
                           borderTop: '1px solid var(--color-border-light)'
                         }}
                       >
-                        {isBn ? faq.aBn : faq.aEn}
+                        {cleanVisibleText(isBn ? faq.aBn : faq.aEn)}
                       </div>
                     )}
                   </div>
@@ -951,15 +992,15 @@ export default function BrandPageView({
           <div style={{ maxWidth: '860px', margin: '0 auto', textAlign: 'center', fontSize: '0.78rem', color: 'var(--color-text-light)', lineHeight: 1.6 }}>
             {isBn ? (
               <p style={{ margin: 0 }}>
-                *দাবিত্যাগ: আমরা একটি স্বাধীন মাল্টি-ব্র্যান্ড ডোরস্টেপ অ্যাপ্লায়েন্স মেরামত এবং রক্ষণাবেক্ষণ পরিষেবা প্রদানকারী।{' '}
-                <strong>{brand.name}</strong> ট্রেডমার্ক, লোগো এবং ব্র্যান্ডের নামগুলি তাদের নিজ নিজ মালিকদের সম্পত্তি। আমরা জেনুইন
-                ও প্রত্যয়িত যন্ত্রাংশ ব্যবহার করে মানসম্পন্ন পোস্ট-ওয়ারেন্টি সেবা প্রদান করি।
+                *দাবিত্যাগ: Applianceseva একটি স্বাধীন মাল্টি-ব্র্যান্ড মেরামত পরিষেবা। আমরা <strong>{brand.name}</strong> বা অন্য কোনো
+                নির্মাতা সংস্থার অনুমোদিত সার্ভিস সেন্টার নই এবং তাদের সঙ্গে আমাদের কোনো সম্পর্ক নেই।{' '}
+                <strong>{brand.name}</strong> সহ সমস্ত ট্রেডমার্ক, লোগো এবং ব্র্যান্ডের নাম তাদের নিজ নিজ মালিকদের সম্পত্তি।
               </p>
             ) : (
               <p style={{ margin: 0 }}>
-                *Disclaimer: We are an independent multi-brand doorstep appliance service and repair company. All product names, logos,
-                and trademarks including <strong>{brand.name}</strong> are property of their respective owners. We provide post-warranty
-                maintenance and repairs using certified technicians and genuine OEM-grade replacement parts.
+                *Disclaimer: Applianceseva is an independent multi-brand repair service. We are not an authorised service centre of,
+                or affiliated with, <strong>{brand.name}</strong> or any manufacturer. All product names, logos, and trademarks
+                including <strong>{brand.name}</strong> are property of their respective owners.
               </p>
             )}
           </div>
@@ -984,7 +1025,7 @@ export default function BrandPageView({
             <p style={{ fontSize: '1rem', color: 'rgba(255,255,255,0.9)', margin: '0 0 24px', lineHeight: 1.6 }}>
               {isBn
                 ? `স্বচ্ছ ও সাশ্রয়ী সার্ভিস চার্জে ৯০ মিনিটের মধ্যে অভিজ্ঞ টেকনিশিয়ান পান। সরাসরি কল করুন আমাদের হেল্পলাইনে:`
-                : `Senior certified technicians arriving at your doorstep in 90 minutes. Transparent pricing with 30-day warranty.`}
+                : `Senior certified technicians arriving at your doorstep in 90 minutes. Transparent pricing with 90-day service warranty.`}
             </p>
 
             <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>

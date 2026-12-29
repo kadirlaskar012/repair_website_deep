@@ -1,4 +1,5 @@
 'use client';
+import { cleanVisibleText } from '@/lib/visible-copy';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -54,9 +55,9 @@ export default function BlogPostView({
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
 
-  const title = isBn ? post.titleBn : post.title;
-  const content = isBn ? post.contentBn : post.content;
-  const excerpt = isBn ? post.excerptBn : post.excerpt;
+  const title = cleanVisibleText(isBn ? post.titleBn : post.title);
+  const content = cleanVisibleText(isBn ? post.contentBn : post.content);
+  const excerpt = cleanVisibleText(isBn ? post.excerptBn : post.excerpt);
 
   // Inline parser for markdown links [text](url) and bold **text**
   const parseInlineMarkdown = (line: string): React.ReactNode => {
@@ -268,7 +269,7 @@ export default function BlogPostView({
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <User size={14} />
-                <span>{post.author}</span>
+                <span>{cleanVisibleText(post.author)}</span>
               </div>
               {post.focusKeyword && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'var(--color-primary-light)', color: 'var(--color-primary-dark)', padding: '2px 8px', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 600 }}>
@@ -345,10 +346,10 @@ export default function BlogPostView({
                       }}
                     >
                       <h4 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '8px', color: 'var(--color-text-main)' }}>
-                        {isBn ? faq.questionBn : faq.question}
+                        {cleanVisibleText(isBn ? faq.questionBn : faq.question)}
                       </h4>
                       <p style={{ fontSize: '0.9375rem', color: 'var(--color-text-muted)', lineHeight: 1.6 }}>
-                        {isBn ? faq.answerBn : faq.answer}
+                        {cleanVisibleText(isBn ? faq.answerBn : faq.answer)}
                       </p>
                     </div>
                   ))}

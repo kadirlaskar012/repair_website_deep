@@ -411,7 +411,7 @@ export default function WriteReviewModal({
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
                   <ShieldCheck size={16} color="var(--color-success)" style={{ flexShrink: 0 }} />
-                  <span>{isBn ? '১০০% আসল ও যাচাইকৃত পর্যালোচনা' : '100% genuine verified customer review'}</span>
+                  <span>{isBn ? 'আপনার মতামত আমাদের কাছে গুরুত্বপূর্ণ' : 'Your feedback helps us improve'}</span>
                 </div>
 
                 <div style={{ display: 'flex', gap: '10px', width: '100%', justifyContent: 'flex-end' }}>

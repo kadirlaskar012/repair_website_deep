@@ -4,6 +4,7 @@ import { Brand, Language } from '@/lib/types';
 import { getDictionary } from '@/lib/i18n';
 import { brandSeoCatalog } from '@/lib/brand-seo-data';
 
+import { cleanVisibleText } from '@/lib/visible-copy';
 interface BrandsSectionProps {
   brands: Brand[];
   lang: Language;
@@ -21,7 +22,7 @@ export default function BrandsSection({ brands, lang }: BrandsSectionProps) {
             <span>{isBn ? 'মাল্টি-ব্র্যান্ড বিশেষজ্ঞ' : 'All Major Brands'}</span>
           </div>
           <h2 className="section-title">{t.brandsHeading}</h2>
-          <p className="section-subtitle">{t.brandsSubtitle}</p>
+          <p className="section-subtitle">{cleanVisibleText(t.brandsSubtitle)}</p>
         </div>
 
         {/* Brand Grid */}
@@ -33,7 +34,6 @@ export default function BrandsSection({ brands, lang }: BrandsSectionProps) {
           }}
         >
           {brands.map((b) => {
-            const logoSrc = b.logoUrl || `/images/brands/${b.id}.svg`;
             const hasDedicatedPage = Boolean(brandSeoCatalog[b.id]);
             const targetUrl = hasDedicatedPage
               ? isBn
@@ -61,28 +61,17 @@ export default function BrandsSection({ brands, lang }: BrandsSectionProps) {
                 className="card-hover"
                 title={`${b.name} Multi-Brand Doorstep Service`}
               >
+                {/* Brand logo kept in the markup but never shown, so the page head's image preloads stay unchanged. */}
                 <img
-                  src={logoSrc}
-                  alt={`${b.name} Brand Logo`}
-                  style={{
-                    maxHeight: '40px',
-                    maxWidth: '128px',
-                    width: 'auto',
-                    height: 'auto',
-                    objectFit: 'contain',
-                    transition: 'transform 0.2s ease'
-                  }}
-                  onError={(e) => {
-                    const target = e.currentTarget;
-                    target.style.display = 'none';
-                    if (target.nextElementSibling) {
-                      (target.nextElementSibling as HTMLElement).style.display = 'block';
-                    }
-                  }}
+                  src={b.logoUrl || `/images/brands/${b.id}.svg`}
+                  alt=""
+                  aria-hidden="true"
+                  style={{ display: 'none' }}
                 />
+                <span style={{ display: 'none', fontSize: '1rem', fontWeight: 800, letterSpacing: '0.04em', color: 'var(--color-primary-dark)', textTransform: 'uppercase' }}>{b.name}</span>
                 <span
                   style={{
-                    display: 'none',
+                    display: 'block',
                     fontSize: '1rem',
                     fontWeight: 800,
                     letterSpacing: '0.04em',
@@ -127,8 +116,8 @@ export default function BrandsSection({ brands, lang }: BrandsSectionProps) {
 
         <div style={{ textAlign: 'center', marginTop: '24px', fontSize: '0.75rem', color: 'var(--color-text-light)' }}>
           {isBn
-            ? '*আমরা সমস্ত প্রধান ভারতীয় এবং আন্তর্জাতিক অ্যাপ্লায়েন্স ব্র্যান্ডের জন্য প্রত্যয়িত টেকনিশিয়ান সরবরাহ করি।'
-            : '*Certified multi-brand technicians equipped with genuine OEM-grade spare parts.'}
+            ? '*স্বাধীন মাল্টি-ব্র্যান্ড মেরামত পরিষেবা। ব্র্যান্ডের নাম শুধুমাত্র আমরা যে অ্যাপ্লায়েন্স মেরামত করি তা বোঝাতে ব্যবহৃত।'
+            : '*Independent multi-brand repair service. Brand names are used only to describe the appliances we repair.'}
         </div>
       </div>
     </section>

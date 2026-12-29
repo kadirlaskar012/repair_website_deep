@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Language } from '@/lib/types';
 import { getDictionary } from '@/lib/i18n';
+import { cleanVisibleText } from '@/lib/visible-copy';
 
 interface FAQAccordionProps {
   faqs: { q: string; a: string }[];
@@ -59,7 +60,7 @@ export default function FAQAccordion({ faqs, lang }: FAQAccordionProps) {
                 }}
                 aria-expanded={isOpen}
               >
-                <span>{faq.q}</span>
+                <span>{cleanVisibleText(faq.q)}</span>
                 <ChevronDown
                   size={18}
                   style={{
@@ -80,7 +81,7 @@ export default function FAQAccordion({ faqs, lang }: FAQAccordionProps) {
                     lineHeight: 1.6
                   }}
                 >
-                  {faq.a}
+                  {cleanVisibleText(faq.a)}
                 </div>
               )}
             </div>

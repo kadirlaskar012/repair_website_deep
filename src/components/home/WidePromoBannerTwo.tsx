@@ -77,8 +77,8 @@ export default function WidePromoBannerTwo({ lang, onOpenBooking }: WidePromoBan
               }}
             >
               {isBn
-                ? '১০০% জেনুইন পার্টস ও ৩০ দিনের সার্ভিস গ্যারান্টি'
-                : '100% Genuine Spare Parts & 30-Day Guarantee'}
+                ? 'মানসম্পন্ন পার্টস ও ৯০ দিনের সার্ভিস ওয়ারেন্টি'
+                : 'Quality Spare Parts & 90-Day Service Warranty'}
             </h2>
 
             <p
@@ -91,7 +91,7 @@ export default function WidePromoBannerTwo({ lang, onOpenBooking }: WidePromoBan
             >
               {isBn
                 ? 'কোনো গোপন চার্জ নেই। টেকনিশিয়ানের পরিদর্শনের পর আপনার অনুমোদনের পরেই কাজ শুরু হয়। প্রতিটি পার্টসে ব্র্যান্ড ওয়ারেন্টি।'
-                : 'Zero hidden charges. No repair begins without your prior quote approval. Original brand components with replacement warranty.'}
+                : 'Upfront quote before any work. No repair begins without your prior quote approval.'}
             </p>
 
             <button

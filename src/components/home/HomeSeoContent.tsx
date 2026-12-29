@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { MapPin, ShieldCheck, Wrench, Clock, CheckCircle2, ChevronRight, Snowflake, Refrigerator, Disc3, Radio, Tv } from 'lucide-react';
 import { Language } from '@/lib/types';
 import { kolkataTopHubs } from '@/lib/seo-data';
+import { cleanVisibleText } from '@/lib/visible-copy';
 
 interface HomeSeoContentProps {
   lang: Language;
@@ -87,7 +88,7 @@ export default function HomeSeoContent({ lang, onOpenBooking }: HomeSeoContentPr
             <ShieldCheck size={16} />
             <span>
               {isBn
-                ? 'পশ্চিমবঙ্গ সরকার অনুমোদিত পরিষেবা নেটওয়ার্ক'
+                ? 'স্বাধীন ডোরস্টেপ মেরামত পরিষেবা • পশ্চিমবঙ্গ'
                 : 'Trusted Doorstep Repair Network • West Bengal'}
             </span>
           </div>
@@ -103,8 +104,8 @@ export default function HomeSeoContent({ lang, onOpenBooking }: HomeSeoContentPr
             }}
           >
             {isBn
-              ? 'হোম অ্যাপ্লায়েন্স কেয়ার ইন্ডিয়া (Home Appliance Care India) — ভারত ও পশ্চিমবঙ্গের বিশ্বস্ত ডোরস্টেপ রিপেয়ার নেটওয়ার্ক'
-              : 'Home Appliance Care India — India’s Trusted Doorstep Home Appliance Repair & Care Network'}
+              ? cleanVisibleText('হোম অ্যাপ্লায়েন্স কেয়ার ইন্ডিয়া (Home Appliance Care India) — ভারত ও পশ্চিমবঙ্গের বিশ্বস্ত ডোরস্টেপ রিপেয়ার নেটওয়ার্ক')
+              : cleanVisibleText('Home Appliance Care India — India’s Trusted Doorstep Home Appliance Repair & Care Network')}
           </h2>
 
           <p
@@ -117,8 +118,8 @@ export default function HomeSeoContent({ lang, onOpenBooking }: HomeSeoContentPr
             }}
           >
             {isBn
-              ? 'হোম অ্যাপ্লায়েন্স কেয়ার ইন্ডিয়া (Home Appliance Care India) হল ভারতের অন্যতম বিশ্বস্ত ও দ্রুততম মাল্টি-ব্র্যান্ড ডোরস্টেপ হোম অ্যাপ্লায়েন্স সার্ভিসিং নেটওয়ার্ক। আমাদের অভিজ্ঞ ও প্রত্যয়িত ইঞ্জিনিয়াররা এয়ার কন্ডিশনার (AC), রেফ্রিজারেটর (ফ্রিজ), ওয়াশিং মেশিন, মাইক্রোওয়েভ ওভেন এবং স্মার্ট এলইডি টিভির যাবতীয় জটিল সমস্যা মাত্র ৯০ মিনিটে আপনার বাড়িতে পৌঁছে নিখুঁতভাবে সমাধান করেন। স্বচ্ছ ও সাশ্রয়ী সার্ভিস চার্জে শতভাগ স্পষ্ট ডায়াগনোসিস ও কোটেশন প্রদান করা হয়।'
-              : 'Home Appliance Care India is India and West Bengal’s premier multi-brand doorstep home appliance repair and maintenance service network. When critical household appliances breakdown unexpectedly—whether an AC not cooling during scorching summer heat, a refrigerator compressor failure, or a noisy washing machine drum—Home Appliance Care India dispatches certified engineering technicians right to your doorstep within 90 minutes. With transparent upfront pricing, honest repair estimates, and guaranteed 100% OEM spare parts, we ensure seamless care for every home.'}
+              ? cleanVisibleText('হোম অ্যাপ্লায়েন্স কেয়ার ইন্ডিয়া (Home Appliance Care India) হল ভারতের অন্যতম বিশ্বস্ত ও দ্রুততম মাল্টি-ব্র্যান্ড ডোরস্টেপ হোম অ্যাপ্লায়েন্স সার্ভিসিং নেটওয়ার্ক। আমাদের অভিজ্ঞ ও প্রত্যয়িত ইঞ্জিনিয়াররা এয়ার কন্ডিশনার (AC), রেফ্রিজারেটর (ফ্রিজ), ওয়াশিং মেশিন, মাইক্রোওয়েভ ওভেন এবং স্মার্ট এলইডি টিভির যাবতীয় জটিল সমস্যা মাত্র ৯০ মিনিটে আপনার বাড়িতে পৌঁছে নিখুঁতভাবে সমাধান করেন। স্বচ্ছ ও সাশ্রয়ী সার্ভিস চার্জে শতভাগ স্পষ্ট ডায়াগনোসিস ও কোটেশন প্রদান করা হয়।')
+              : cleanVisibleText('Home Appliance Care India is India and West Bengal’s premier multi-brand doorstep home appliance repair and maintenance service network. When critical household appliances breakdown unexpectedly—whether an AC not cooling during scorching summer heat, a refrigerator compressor failure, or a noisy washing machine drum—Home Appliance Care India dispatches certified engineering technicians right to your doorstep within 90 minutes. With transparent upfront pricing, honest repair estimates, and guaranteed 100% OEM spare parts, we ensure seamless care for every home.')}
           </p>
 
           <p
@@ -130,8 +131,8 @@ export default function HomeSeoContent({ lang, onOpenBooking }: HomeSeoContentPr
             }}
           >
             {isBn
-              ? 'ব্যারাকপুর, বেহালা, বারাসাত, হাবড়া, গড়িয়া, নিউ টাউন, দমদম, পার্ক স্ট্রিট ও হাওড়া-সহ সমগ্র অঞ্চলে ভোল্টাস, ডাইকিন, এলজি, স্যামসাং, গোদরেজ, ওয়ার্লপুল, আইএফবি, বোশ এবং ব্লু স্টার সহ সমস্ত শীর্ষ ব্র্যান্ডের আসল যন্ত্রাংশ ও লিখিত ৯০ দিনের ওয়ারেন্টি প্রদান করে হোম অ্যাপ্লায়েন্স কেয়ার ইন্ডিয়া।'
-              : 'Home Appliance Care India operates across 9 dedicated regional hubs—including Barrackpur, Behala, Barasat, Habra, Garia, New town, Dumdum, Park street, and Howrah. Our factory-trained specialists service all major brands including Voltas, Daikin, LG, Samsung, Whirlpool, Godrej, IFB, Bosch, Hitachi, Carrier, and Blue Star, backed by our 90-day comprehensive service warranty.'}
+              ? cleanVisibleText('ব্যারাকপুর, বেহালা, বারাসাত, হাবড়া, গড়িয়া, নিউ টাউন, দমদম, পার্ক স্ট্রিট ও হাওড়া-সহ সমগ্র অঞ্চলে ভোল্টাস, ডাইকিন, এলজি, স্যামসাং, গোদরেজ, ওয়ার্লপুল, আইএফবি, বোশ এবং ব্লু স্টার সহ সমস্ত শীর্ষ ব্র্যান্ডের আসল যন্ত্রাংশ ও লিখিত ৯০ দিনের ওয়ারেন্টি প্রদান করে হোম অ্যাপ্লায়েন্স কেয়ার ইন্ডিয়া।')
+              : cleanVisibleText('Home Appliance Care India operates across 9 dedicated regional hubs—including Barrackpur, Behala, Barasat, Habra, Garia, New town, Dumdum, Park street, and Howrah. Our factory-trained specialists service all major brands including Voltas, Daikin, LG, Samsung, Whirlpool, Godrej, IFB, Bosch, Hitachi, Carrier, and Blue Star, backed by our 90-day comprehensive service warranty.')}
           </p>
         </div>
 
@@ -233,13 +234,13 @@ export default function HomeSeoContent({ lang, onOpenBooking }: HomeSeoContentPr
             <div>
               <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-text-main)', margin: 0 }}>
                 {isBn
-                  ? 'হোম অ্যাপ্লায়েন্স কেয়ার ইন্ডিয়া ৯টি প্রধান হাব ও পিনকোড কভারেজ'
-                  : 'Home Appliance Care India — 9 Regional Doorstep Hubs & PIN Code Coverage'}
+                  ? 'Applianceseva — ডোরস্টেপ পরিষেবা এলাকা ও পিনকোড কভারেজ'
+                  : cleanVisibleText('Applianceseva — Doorstep Service Areas & PIN Code Coverage')}
               </h3>
               <p style={{ fontSize: '0.8125rem', color: 'var(--color-text-muted)', margin: '4px 0 0 0' }}>
                 {isBn
-                  ? 'প্রতিটি নির্দিষ্ট এলাকায় ৯০ মিনিটে দ্রুত টেকনিশিয়ান আগমন নিশ্চিত করতে আমাদের আঞ্চলিক হাব সক্রিয় রয়েছে।'
-                  : 'Fast 90-minute doorstep technician dispatch active across our 9 primary regional service hubs.'}
+                  ? 'কলকাতা ও হাওড়া জুড়ে ৯০ মিনিটে দ্রুত ডোরস্টেপ টেকনিশিয়ান পরিষেবা।'
+                  : 'Fast 90-minute doorstep technician dispatch across Kolkata & Howrah.'}
               </p>
             </div>
           </div>
@@ -298,17 +299,17 @@ export default function HomeSeoContent({ lang, onOpenBooking }: HomeSeoContentPr
           <div style={{ padding: '16px' }}>
             <Wrench size={28} style={{ color: 'var(--color-primary)', margin: '0 auto 10px auto' }} />
             <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: 'var(--color-text-main)', marginBottom: '4px' }}>
-              {isBn ? '১০০% আসল পার্টস' : '100% Genuine Spares'}
+              {isBn ? 'মানসম্পন্ন পার্টস' : 'Quality Spare Parts'}
             </h4>
             <p style={{ fontSize: '0.78125rem', color: 'var(--color-text-muted)' }}>
-              {isBn ? 'প্রস্তুতকারক অনুমোদিত ওএম যন্ত্রাংশ।' : 'Manufacturer-approved branded parts.'}
+              {isBn ? 'কাজের আগে পার্টসের দাম জানানো হয়।' : 'Parts quoted upfront before any work.'}
             </p>
           </div>
 
           <div style={{ padding: '16px' }}>
             <ShieldCheck size={28} style={{ color: 'var(--color-primary)', margin: '0 auto 10px auto' }} />
             <h4 style={{ fontSize: '0.9375rem', fontWeight: 700, color: 'var(--color-text-main)', marginBottom: '4px' }}>
-              {isBn ? '৩০ দিনের পূর্ণ ওয়ারেন্টি' : '30-Day Work Warranty'}
+              {isBn ? '৯০ দিনের সার্ভিস ওয়ারেন্টি' : '90-Day Service Warranty'}
             </h4>
             <p style={{ fontSize: '0.78125rem', color: 'var(--color-text-muted)' }}>
               {isBn ? 'প্রতিটি সম্পন্ন মেরামতে নিশ্চিন্ত সুরক্ষা।' : 'Complete coverage on completed repairs.'}

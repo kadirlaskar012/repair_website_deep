@@ -81,7 +81,7 @@ export default function PrivacyPolicyView({
               <p>
                 {isBn
                   ? `সংগৃহীত তথ্য শুধুমাত্র টেকনিশিয়ান সমন্বয়, সময় স্লট নিশ্চিতকরণ, আপনার ঠিকানায় পৌঁছানো এবং মেরামতের বিল ও ওয়ারেন্টি সেবা প্রদানের কাজে ব্যবহৃত হয়। আমরা কখনোই কোনো তৃতীয় পক্ষের কাছে আপনার ডেটা বিক্রি বা আদান-প্রদান করি না।`
-                  : `Your information is strictly utilized to coordinate certified technicians, confirm service appointments via telephone/WhatsApp, reach your premises, and validate our 30-day service warranty. We never sell, rent, or trade customer contact details.`}
+                  : `Your information is strictly utilized to coordinate certified technicians, confirm service appointments via telephone/WhatsApp, reach your premises, and validate our 90-day service warranty. We never sell, rent, or trade customer contact details.`}
               </p>
 
               <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-primary-dark)' }}>

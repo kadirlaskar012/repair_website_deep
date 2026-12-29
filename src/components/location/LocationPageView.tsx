@@ -145,7 +145,7 @@ export default function LocationPageView({
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(232, 163, 61, 0.15)', border: '1px solid rgba(232, 163, 61, 0.35)', color: 'var(--color-accent)', padding: '5px 12px', borderRadius: '24px', fontSize: '0.8125rem', fontWeight: 700, marginBottom: '16px' }}>
               <MapPin size={14} />
               <span>
-                {isBn ? `${locName} সার্ভিস হাব • পিন: ${location.pincode || 'Kolkata'}` : `${locName} Service Hub • PIN: ${location.pincode || 'Kolkata'}`}
+                {isBn ? `${locName} সার্ভিস এলাকা • পিন: ${location.pincode || 'Kolkata'}` : `${locName} Service Area • PIN: ${location.pincode || 'Kolkata'}`}
               </span>
             </div>
 
@@ -175,7 +175,7 @@ export default function LocationPageView({
             >
               {isBn
                 ? `${locName} (${location.pincode || ''}) এবং সংলগ্ন সমস্ত এলাকায় আমাদের সার্টিফাইড ইঞ্জিনিয়ার মাত্র ${responseTimeText}-র মধ্যে ডোরস্টেপ সার্ভিস প্রদান করে। আসল পার্টস, স্বচ্ছ কোটেশন ও ৯০ দিনের ডিজিটাল ওয়ারেন্টি সহ এসি, ফ্রিজ, ওয়াশিং মেশিন, মাইক্রোওভেন ও টিভি সার্ভিস বুক করুন।`
-                : `Certified technician arrival in ${responseTimeText} across ${locName} (PIN: ${location.pincode || ''}) and adjacent localities. 100% genuine parts, transparent upfront pricing, and a written 90-day warranty on all completed repairs.`}
+                : `Certified technician arrival in ${responseTimeText} across ${locName} (PIN: ${location.pincode || ''}) and adjacent localities. quality spare parts, transparent upfront pricing, and a written 90-day warranty on all completed repairs.`}
             </p>
 
             {/* CTA Buttons */}
@@ -277,16 +277,16 @@ export default function LocationPageView({
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <Award size={20} style={{ color: '#38BDF8', flexShrink: 0 }} />
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: '0.875rem' }}>{isBn ? '১০০% আসল পার্টস' : '100% Genuine Spares'}</div>
-                  <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>{isBn ? 'কোম্পানি অনুমোদিত' : 'OEM Approved Parts'}</div>
+                  <div style={{ fontWeight: 700, fontSize: '0.875rem' }}>{isBn ? 'মানসম্পন্ন পার্টস' : 'Quality Spare Parts'}</div>
+                  <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>{isBn ? 'কাজের আগে দাম জানানো হয়' : 'Quoted upfront before work'}</div>
                 </div>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <Star size={20} style={{ color: '#FBBF24', flexShrink: 0 }} />
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: '0.875rem' }}>4.9/5 Rating</div>
-                  <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>{isBn ? '১,২৮০+ ভেরিফায়েড রিভিউ' : '1,280+ Verified Reviews'}</div>
+                  <div style={{ fontWeight: 700, fontSize: '0.875rem' }}>{isBn ? 'সকাল ৮টা – রাত ৯টা' : '8 AM–9 PM'}</div>
+                  <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>{isBn ? 'সপ্তাহে ৭ দিন খোলা' : 'Open all 7 days'}</div>
                 </div>
               </div>
             </div>
@@ -336,7 +336,7 @@ export default function LocationPageView({
               <p style={{ fontSize: '0.84375rem', color: 'var(--color-text-muted)', lineHeight: 1.5, marginBottom: '16px', maxWidth: '900px' }}>
                 {isBn
                   ? `আপনি ${locName}-এর যেকোনো প্রান্ত, অ্যাপার্টমেন্ট বা কলোনিতে থাকুন না কেন, আমাদের মোবাইল টেকনিশিয়ান ভ্যান টুলস ও আসল স্পেয়ার্স নিয়ে দ্রুত পৌঁছে যায়:`
-                  : `Whether you reside in residential societies, high-rise complexes, or local lanes across ${locName}, our mobile technician units reach your doorstep with genuine spare parts:`}
+                  : `Whether you reside in residential societies, high-rise complexes, or local lanes across ${locName}, our mobile technician units reach your doorstep with quality spare parts:`}
               </p>
 
               <div className="rd-loc-area-chips" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -384,7 +384,7 @@ export default function LocationPageView({
             <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9375rem' }}>
               {isBn
                 ? 'আমাদের প্রশিক্ষিত টেকনিশিয়ানরা আধুনিক ডিজিটাল টুলস নিয়ে সরাসরি আপনার বাড়িতে উপস্থিত হয়ে নিখুঁত কাজ সম্পন্ন করে।'
-                : 'Our background-verified engineers arrive equipped with digital testing gear and original OEM spares at your doorstep.'}
+                : 'Our experienced technicians arrive equipped with digital testing gear and quality spare parts at your doorstep.'}
             </p>
           </div>
 
@@ -429,7 +429,7 @@ export default function LocationPageView({
                           borderRadius: '6px'
                         }}
                       >
-                        {locName} Hub
+                        {locName} Service Area
                       </span>
                       <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#10B981' }}>
                         ● {isBn ? 'আজই উপলব্ধ' : 'Available Today'}
@@ -498,7 +498,7 @@ export default function LocationPageView({
               <p style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>
                 {isBn
                   ? 'আমরা ভারতের সমস্ত প্রধান এসি, ফ্রিজ ও ওয়াশিং মেশিন ব্র্যান্ডের ডোরস্টেপ মেরামতে অভিজ্ঞ।'
-                  : 'Independent multi-brand support with genuine replacement parts and certified technical expertise.'}
+                  : 'Independent multi-brand support with quality replacement parts and experienced technical expertise.'}
               </p>
             </div>
 
@@ -609,7 +609,7 @@ export default function LocationPageView({
         <section className="rd-loc-nearby" style={{ backgroundColor: '#F8FAFC', borderTop: '1px solid var(--color-border)', padding: '40px 16px' }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
             <h3 style={{ fontSize: '1.125rem', fontWeight: 800, color: 'var(--color-text-main)', marginBottom: '16px' }}>
-              {isBn ? 'অন্যান্য নিকটবর্তী সার্ভিস হাবসমূহ:' : 'Other Nearby Service Hubs Across Kolkata & Bengal:'}
+              {isBn ? 'অন্যান্য নিকটবর্তী সার্ভিস এলাকা:' : 'Other Nearby Service Areas Across Kolkata & Bengal:'}
             </h3>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>

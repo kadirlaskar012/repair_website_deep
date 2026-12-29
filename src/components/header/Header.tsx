@@ -108,12 +108,12 @@ export default function Header({
           prefetch={true}
           scroll={true}
           className="header-brand-logo"
-          aria-label="Home Appliance Care India Home"
+          aria-label="Applianceseva Home"
         >
           <div className="header-logo-icon">
             <img
               src="/logo-icon.svg"
-              alt="Home Appliance Care India"
+              alt="Applianceseva"
               width={50}
               height={50}
               style={{ width: '100%', height: '100%', objectFit: 'contain' }}
@@ -121,7 +121,7 @@ export default function Header({
           </div>
           <div className="header-logo-text">
             <div className="header-logo-title">
-              <span>HOME APPLIANCE CARE</span> <span className="logo-accent">INDIA</span>
+              <span>APPLIANCE</span><span className="logo-accent">SEVA</span>
             </div>
             <div className="header-logo-sub">
               {isBn ? (
@@ -257,7 +257,7 @@ export default function Header({
                 <div className="header-logo-icon" style={{ width: '44px', height: '44px' }}>
                   <img
                     src="/logo-icon.svg"
-                    alt="Home Appliance Care India"
+                    alt="Applianceseva"
                     width={44}
                     height={44}
                     style={{ width: '100%', height: '100%', objectFit: 'contain' }}
@@ -265,7 +265,7 @@ export default function Header({
                 </div>
                 <div>
                   <div style={{ fontWeight: 800, fontSize: '0.9375rem', color: 'var(--color-text-main)', lineHeight: 1.15 }}>
-                    HOME APPLIANCE CARE <span style={{ color: 'var(--color-primary)' }}>INDIA</span>
+                    APPLIANCE<span style={{ color: 'var(--color-primary)' }}>SEVA</span>
                   </div>
                   <div style={{ fontSize: '0.6875rem', fontWeight: 700, color: 'var(--color-text-muted)' }}>
                     {isBn ? 'ডোরস্টেপ সার্ভিস • ভারত ও পশ্চিমবঙ্গ' : 'Doorstep Repair Network • India'}

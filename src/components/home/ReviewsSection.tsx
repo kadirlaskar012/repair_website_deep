@@ -17,7 +17,7 @@ export default function ReviewsSection({ reviews, lang }: ReviewsSectionProps) {
   const t = getDictionary(lang);
   const isBn = lang === 'bn';
 
-  const [reviewsList, setReviewsList] = useState<Review[]>(() => sortReviewsNewestFirst(reviews || []));
+  const [reviewsList, setReviewsList] = useState<Review[]>(() => sortReviewsNewestFirst((reviews || []).filter((r) => !r.isDemo)));
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [visibleCount, setVisibleCount] = useState<number>(18);
@@ -26,7 +26,7 @@ export default function ReviewsSection({ reviews, lang }: ReviewsSectionProps) {
   // Keep reviewsList synced with reviews prop and always sorted newest first
   useEffect(() => {
     if (reviews && reviews.length > 0) {
-      setReviewsList(sortReviewsNewestFirst(reviews));
+      setReviewsList(sortReviewsNewestFirst(reviews.filter((r) => !r.isDemo)));
     }
   }, [reviews]);
 
@@ -37,7 +37,7 @@ export default function ReviewsSection({ reviews, lang }: ReviewsSectionProps) {
       .then((res) => res.json())
       .then((data) => {
         if (isMounted && data.success && Array.isArray(data.reviews) && data.reviews.length > 0) {
-          setReviewsList(sortReviewsNewestFirst(data.reviews));
+          setReviewsList(sortReviewsNewestFirst((data.reviews as Review[]).filter((r) => !r.isDemo)));
         }
       })
       .catch((err) => console.warn('Could not refresh reviews:', err));
@@ -49,7 +49,7 @@ export default function ReviewsSection({ reviews, lang }: ReviewsSectionProps) {
 
   // Filter tabs definition covering all categories
   const filterTabs = [
-    { id: 'all', label: isBn ? 'সকল রিভিউ (500+)' : 'All Reviews (500+)' },
+    { id: 'all', label: isBn ? 'সকল রিভিউ' : 'All Reviews' },
     { id: 'ac', label: isBn ? 'এসি সার্ভিস (AC)' : 'AC Repair', match: 'AC' },
     { id: 'fridge', label: isBn ? 'ফ্রিজ (Fridge)' : 'Refrigerator', match: 'Fridge' },
     { id: 'washing', label: isBn ? 'ওয়াশিং মেশিন' : 'Washing Machine', match: 'Washing' },
@@ -124,7 +124,7 @@ export default function ReviewsSection({ reviews, lang }: ReviewsSectionProps) {
         <div className="section-title-wrap" style={{ marginBottom: '32px' }}>
           <div className="section-badge">
             <Award size={14} />
-            <span>{isBn ? 'গ্রাহক সন্তুষ্টি ও ট্রাস্ট রেটিং' : 'Customer Trust & Verified Reviews'}</span>
+            <span>{isBn ? 'গ্রাহকদের মতামত' : 'Customer Feedback'}</span>
           </div>
           <h2 className="section-title">{t.reviewsHeading}</h2>
           <p className="section-subtitle">{t.reviewsSubtitle}</p>
@@ -146,47 +146,6 @@ export default function ReviewsSection({ reviews, lang }: ReviewsSectionProps) {
             gap: '24px'
           }}
         >
-          {/* Left: Score & Stars */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap' }}>
-            <div
-              style={{
-                fontSize: 'clamp(2.5rem, 5vw, 3.25rem)',
-                fontWeight: 900,
-                color: 'var(--color-primary-dark)',
-                lineHeight: 1,
-                display: 'flex',
-                alignItems: 'baseline',
-                gap: '4px'
-              }}
-            >
-              <span>4.9</span>
-              <span style={{ fontSize: '1.125rem', fontWeight: 600, color: 'var(--color-text-muted)' }}>/5</span>
-            </div>
-
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '6px' }}>
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={20} fill="#F59E0B" color="#F59E0B" />
-                ))}
-                <span
-                  style={{
-                    marginLeft: '8px',
-                    fontSize: '0.875rem',
-                    fontWeight: 800,
-                    color: 'var(--color-text-main)'
-                  }}
-                >
-                  {isBn ? '১২৫০+ ভেরিফায়েড গ্রাহক' : '1,250+ Verified Ratings'}
-                </span>
-              </div>
-              <div style={{ fontSize: '0.8125rem', color: 'var(--color-text-muted)' }}>
-                {isBn
-                  ? 'কলকাতা, হাওড়া, হুগলি ও উত্তর ২৪ পরগনার সম্মানিত পরিবারের অভিজ্ঞতা'
-                  : 'Across Kolkata, Howrah, Hooghly & Barasat doorstep services'}
-              </div>
-            </div>
-          </div>
-
           {/* Right: Actions (Write Review & Google Review) */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
             {/* Google Reviews Badge */}
@@ -507,26 +466,6 @@ export default function ReviewsSection({ reviews, lang }: ReviewsSectionProps) {
                       </div>
                     </div>
 
-                    {/* Verified Badge */}
-                    {r.isVerified && (
-                      <span
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '4px',
-                          fontSize: '0.75rem',
-                          color: 'var(--color-success)',
-                          fontWeight: 700,
-                          backgroundColor: 'rgba(30, 130, 76, 0.08)',
-                          padding: '3px 8px',
-                          borderRadius: 'var(--radius-full)'
-                        }}
-                        title="Verified Doorstep Service Customer"
-                      >
-                        <ShieldCheck size={14} />
-                        <span>{isBn ? 'ভেরিফায়েড' : 'Verified'}</span>
-                      </span>
-                    )}
                   </div>
                 </div>
               );
@@ -550,8 +489,8 @@ export default function ReviewsSection({ reviews, lang }: ReviewsSectionProps) {
             >
               <span>
                 {isBn
-                  ? `মোট ${filteredReviews.length}টি ভেরিফায়েড রিভিউর মধ্যে ${displayedReviews.length}টি প্রদর্শিত`
-                  : `Showing ${displayedReviews.length} of ${filteredReviews.length} verified customer reviews`}
+                  ? `মোট ${filteredReviews.length}টি রিভিউর মধ্যে ${displayedReviews.length}টি প্রদর্শিত`
+                  : `Showing ${displayedReviews.length} of ${filteredReviews.length} customer reviews`}
               </span>
             </div>
 

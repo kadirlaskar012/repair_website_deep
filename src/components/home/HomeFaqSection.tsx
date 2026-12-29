@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
 import { Language } from '@/lib/types';
 import { homeFaqs } from '@/lib/seo-data';
+import { cleanVisibleText } from '@/lib/visible-copy';
 
 interface HomeFaqSectionProps {
   lang: Language;
@@ -56,21 +57,24 @@ export default function HomeFaqSection({ lang }: HomeFaqSectionProps) {
             }}
           >
             {isBn
-              ? 'হোম অ্যাপ্লায়েন্স কেয়ার ইন্ডিয়া সম্পর্কিত সাধারণ জিজ্ঞাস্য (FAQ)'
-              : 'Home Appliance Care India — Frequently Asked Questions'}
+              ? 'Applianceseva সম্পর্কিত সাধারণ জিজ্ঞাস্য (FAQ)'
+              : 'Applianceseva — Frequently Asked Questions'}
           </h2>
           <p style={{ fontSize: '0.9375rem', color: 'var(--color-text-muted)', marginTop: '8px' }}>
             {isBn
               ? 'পরিদর্শন ফি, ৯০ মিনিটে টেকনিশিয়ান আগমন, আসল পার্টস ও ওয়ারেন্টি সংক্রান্ত সমস্ত তথ্য'
-              : 'Answers to common questions about technician arrival, transparent pricing, genuine parts and 90-day warranty'}
+              : 'Answers to common questions about technician arrival, transparent pricing, quality parts and 90-day warranty'}
           </p>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           {homeFaqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
-            const questionText = isBn ? faq.questionBn : faq.question;
-            const answerText = isBn ? faq.answerBn : faq.answer;
+            const questionText = cleanVisibleText(isBn ? faq.questionBn : faq.question);
+
+            const answerText = cleanVisibleText(isBn ? faq.answerBn : faq.answer)
+      .replace('covers several service areas across', 'serves areas across')
+      .replace(/9 dedicated service hubs/g, 'service areas');
 
             return (
               <div

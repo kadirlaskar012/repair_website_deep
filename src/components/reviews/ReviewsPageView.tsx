@@ -111,7 +111,7 @@ export default function ReviewsPageView({
                 }}
               >
                 <Award size={16} />
-                <span>{isBn ? '১০০% আসল ও যাচাইকৃত গ্রাহক অভিজ্ঞতা' : '100% Genuine Verified Doorstep Reviews'}</span>
+                <span>{isBn ? 'গ্রাহকদের মতামত' : 'Customer Reviews'}</span>
               </div>
 
               <h1
@@ -138,7 +138,7 @@ export default function ReviewsPageView({
               >
                 {isBn
                   ? 'আমাদের টেকনিশিয়ানদের সময়ানুবর্তিতা, মেরামতের গুণমান, ৯০ দিনের ওয়ারেন্টি এবং স্বচ্ছ সাশ্রয়ী সার্ভিস চার্জ সম্পর্কে সরাসরি গৃহস্থ গ্রাহকদের মূল্যায়ন দেখুন।'
-                  : 'Read genuine reviews from families across Kolkata, Salt Lake, Howrah, and districts regarding technician punctuality, transparent upfront pricing, and 90-day spare parts warranty.'}
+                  : 'Read reviews from customers across Kolkata and Howrah about technician punctuality, transparent upfront pricing, and our 90-day service warranty.'}
               </p>
             </div>
           </div>

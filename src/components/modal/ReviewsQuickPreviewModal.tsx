@@ -17,7 +17,6 @@ import {
 } from 'lucide-react';
 import { Language, Review } from '@/lib/types';
 import { lockScroll, unlockScroll } from '@/lib/scrollLock';
-import { initialReviews } from '@/lib/reviews-data';
 
 interface ReviewsQuickPreviewModalProps {
   isOpen: boolean;
@@ -36,6 +35,23 @@ export default function ReviewsQuickPreviewModal({
   const [mounted, setMounted] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  // Only real (non-demo) customer reviews are shown
+  const [realReviews, setRealReviews] = useState<Review[]>([]);
+  useEffect(() => {
+    if (!isOpen) return;
+    let active = true;
+    fetch('/api/reviews')
+      .then((res) => res.json())
+      .then((data) => {
+        if (active && data.success && Array.isArray(data.reviews)) {
+          setRealReviews((data.reviews as Review[]).filter((r) => !r.isDemo));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isOpen]);
 
   // Client-side mount
   useEffect(() => {
@@ -74,7 +90,7 @@ export default function ReviewsQuickPreviewModal({
 
   // Instantly filter from static in-memory reviews (0ms delay, no loading spinner)
   const filteredReviews = useMemo(() => {
-    let list = initialReviews;
+    let list = realReviews;
 
     if (selectedCategory !== 'all') {
       const catMap: Record<string, string> = {
@@ -102,7 +118,7 @@ export default function ReviewsQuickPreviewModal({
 
     // Return first 30 reviews for ultra-fast, smooth scrolling
     return list.slice(0, 30);
-  }, [selectedCategory, searchQuery]);
+  }, [selectedCategory, searchQuery, realReviews]);
 
   if (!isOpen || !mounted) return null;
 
@@ -160,26 +176,11 @@ export default function ReviewsQuickPreviewModal({
                 >
                   {isBn ? 'গ্রাহকদের রিভিউ ও রেটিং' : 'Customer Reviews & Ratings'}
                 </h3>
-                <span
-                  style={{
-                    backgroundColor: 'rgba(245, 158, 11, 0.15)',
-                    color: '#B45309',
-                    fontSize: '0.75rem',
-                    fontWeight: 800,
-                    padding: '2px 8px',
-                    borderRadius: '12px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px'
-                  }}
-                >
-                  ★ 4.9 / 5
-                </span>
               </div>
               <p className="booking-modal-subtitle" style={{ fontSize: '0.8125rem' }}>
                 {isBn
-                  ? '৫০০+ ভেরিফায়েড গ্রাহকের সন্তুষ্টি ও মতামত'
-                  : 'Based on 500+ verified doorstep customer reviews'}
+                  ? 'আমাদের গ্রাহকদের মতামত'
+                  : 'Feedback from our customers'}
               </p>
             </div>
           </div>
@@ -364,25 +365,6 @@ export default function ReviewsQuickPreviewModal({
                       >
                         {r.customerName}
                       </span>
-                      {r.isVerified && (
-                        <span
-                          style={{
-                            marginLeft: '6px',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '3px',
-                            backgroundColor: 'rgba(16, 185, 129, 0.12)',
-                            color: '#065F46',
-                            fontSize: '0.6875rem',
-                            fontWeight: 700,
-                            padding: '1px 6px',
-                            borderRadius: '10px'
-                          }}
-                        >
-                          <ShieldCheck size={11} />
-                          <span>{isBn ? 'যাচাইকৃত' : 'Verified'}</span>
-                        </span>
-                      )}
                     </div>
 
                     {/* Star Rating */}
